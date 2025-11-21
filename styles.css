@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,400;1,200&display=swap');
+
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{ 
+transition: all 1s ease-in-out;
+background-color: #28585e;
+}
+
+ .main {
+    width: 100vw;
+    height: 100vh; 
+    overflow-y: hidden;   
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+
+ .container {
+    width: 300px;
+    height: 200px;
+    padding: 20px;
+    display: flex; 
+    align-items: center;
+    justify-content: center; 
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 30px; 
+     background: rgba(255,255,255,0.8);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    /* backdrop-filter: blur(50px); Adjust blur intensity as needed */
+  border: none;
+} 
+ 
+
+h2{
+    font-size: 50px; 
+    transition: all 1.5s ease-in-out; 
+    color: #28585e; 
+}
+
+button{
+    /* background-color: rgb(87, 80, 80); */
+     background: linear-gradient(135deg, #333, #555);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+    color: white;
+    padding: 15px;
+    width: 130px;
+    border-radius: 30px;
+    cursor: pointer;
+    
+}
+
+button:hover{ 
+    transition: all .8s ease-in-out;
+     transform: scale(1.1);
+  background: linear-gradient(135deg, #444, #666);
+}
+
+.click-copy  { 
+    display: flex ;
+    flex-direction: row;
+    gap: 15px ;
+    align-items: center;
+    justify-content: center; 
+}
+
+ #copyBtn {
+    cursor: pointer;
+  filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(90deg) brightness(100%) contrast(100%); 
+}  
+
+.shake-element {
+  /* Basic styling for the element */
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+}
+
+.shake-element.active {
+  animation: shake 0.9s cubic-bezier(.36,.07,.19,.97) both;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+
+@keyframes shake {
+  10%, 90% {
+    transform: translate3d(-1px, 0, 0)  rotate(0deg) ;
+  }
+
+  20%, 80% {
+    transform: translate3d(2px, 0, 0)  rotate(-3deg);
+   
+  }
+
+  30%, 50%, 70% {
+    transform: translate3d(-4px, 0, 0)  rotate(2deg);
+    
+  }
+
+  40%, 60% {
+    transform: translate3d(4px, 0, 0)  rotate(0deg);
+   
+  }
+}
+
+.glowing-box {
+  border: 2px solid rgb(233, 241, 241); /* A base border for structure */
+   box-shadow: 0 0 10px rgb(209, 218, 218), /* Inner glow, closer to the border */
+              0 0 20px #0ff, Outer glow, more diffused
+              0 0 30px rgb(206, 211, 211); /* Even more diffused glow */
+  transition: box-shadow 0.8s ease; /* Smooth transition for hover effects */
+}
+
+.glowing-box:hover {
+  box-shadow: 0 0 20px rgb(186, 196, 196),
+              0 0 40px rgb(200, 207, 207),
+              0 0 60px rgb(152, 218, 218); /* Intensify glow on hover */
+} 
+
+
+/* ================================
+   1. LARGE SCREENS (1200px and up)
+================================ */
+@media (min-width: 1200px) {
+  .container {
+    width: 380px;
+    height: 240px;
+    padding: 30px;
+  }
+
+  h2 {
+    font-size: 58px;
+  }
+
+  button {
+    width: 150px;
+    padding: 18px;
+  }
+}
+
+
+/* ================================
+   2. TABLETS (768px – 1199px)
+================================ */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .container {
+    width: 320px;
+    height: 220px;
+  }
+
+  h2 {
+    font-size: 45px;
+  }
+
+  button {
+    width: 130px;
+    padding: 15px;
+  }
+}
+
+
+/* ================================
+   3. MOBILE PHONES (480px – 767px)
+================================ */
+@media (max-width: 767px) {
+  .container {
+    width: 260px;
+    height: 190px;
+    padding: 18px;
+    gap: 15px;
+  }
+
+  h2 {
+    font-size: 38px;
+  }
+
+  button {
+    width: 120px;
+    padding: 13px;
+  }
+
+  .click-copy {
+    gap: 12px;
+  }
+
+  #copyBtn img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+
+/* ================================
+   4. SMALL DEVICES (Below 480px)
+================================ */
+@media (max-width: 480px) {
+  .container {
+    width: 85%;
+    height: auto;
+    padding: 15px;
+    gap: 12px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  button {
+    width: 100px;
+    padding: 12px;
+  }
+
+  .click-copy {
+    gap: 10px;
+  }
+
+  #copyBtn img {
+    width: 18px;
+    height: 18px;
+  }
+}
